@@ -1,0 +1,148 @@
+% ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis
+% Main LaTeX file - ACM ICMR format
+% ============================================================================
+
+\documentclass[sigconf]{acmart}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{balance}
+\usepackage[caption=false]{subfig}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\microtypesetup{expansion=false}
+\providecommand{\IEEEPARstart}[2]{#1#2}
+
+% Graphics path
+\graphicspath{{figures/}{../latex/}}
+
+% ============================================================================
+% MACROS
+% ============================================================================
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Custom commands
+\newcommand{\atrie}{\textsc{ATRIE}}
+\newcommand{\ptop}{P2P}
+\newcommand{\eg}{\textit{e.g.}}
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\etc}{\textit{etc.}}
+\newcommand{\etal}{\textit{et al.}}
+
+% ============================================================================
+% DOCUMENT
+% ============================================================================
+\copyrightyear{2026}
+\acmYear{2026}
+\setcopyright{cc}
+\setcctype{by}
+\acmConference[ICMR '26]{International Conference on Multimedia Retrieval}{June 16--19, 2026}{Amsterdam, Netherlands}
+\acmBooktitle{International Conference on Multimedia Retrieval (ICMR '26), June 16--19, 2026, Amsterdam, Netherlands}
+\acmDOI{10.1145/3805622.3810570}
+\acmISBN{979-8-4007-2617-0/2026/06}
+
+\providecommand{\setcctype}[1]{}
+\begin{document}
+
+\title{ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis}
+
+\author{Aoduo Li}
+\affiliation{%
+  \institution{Guangdong University of Technology}
+  \city{Guangzhou}
+  \country{China}
+}
+\email{3123009124@mail2.gdut.edu.cn}
+
+\author{Haoran Lv}
+\affiliation{%
+  \institution{Guangdong University of Technology}
+  \city{Guangzhou}
+  \country{China}
+}
+\email{3123008610@mail2.gdut.edu.cn}
+
+\author{Shengmin Li}
+\affiliation{%
+  \institution{South China University of Technology}
+  \city{Guangzhou}
+  \country{China}
+}
+\email{milishengmin_@mail.scut.edu.cn}
+
+\author{Sihao Qin}
+\affiliation{%
+  \institution{South China University of Technology}
+  \city{Guangzhou}
+  \country{China}
+}
+\email{202330363461@mail.scut.edu.cn}
+
+\author{Hongjian Xu}
+\affiliation{%
+  \institution{Guangdong University of Technology}
+  \city{Guangzhou}
+  \country{China}
+}
+\email{123457890wasd@gmail.com}
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+High-fidelity character voice synthesis is a cornerstone of immersive multimedia applications, particularly for interacting with anime avatars and digital humans. However, existing systems struggle to maintain consistent persona traits across diverse emotional contexts. To bridge this gap, we present \textbf{ATRIE}, a unified framework utilizing a \textbf{Persona-Prosody Dual-Track (P2-DT)} architecture. Our system disentangles generation into a static Timbre Track (via Scalar Quantization) and a dynamic Prosody Track (via Hierarchical Flow-Matching), distilled from a 14B LLM teacher. This design enables robust identity preservation (Zero-Shot Speaker Verification EER: 0.04) and rich emotional expression. Evaluated on our extended \textbf{AnimeTTS-Bench} (50 characters), ATRIE achieves state-of-the-art performance in both generation and cross-modal retrieval (mAP: 0.75), establishing a new paradigm for persona-driven multimedia content creation.
+\end{abstract}
+
+\keywords{Text-to-Speech, Anime Characters, Large Language Models, Persona Understanding, Emotional Expression}
+
+% CCS Concepts (required by acmart for papers > 2 pages)
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10010147.10010178.10010224</concept_id>
+       <concept_desc>Computing methodologies~Natural language generation</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010405.10010469.10010475</concept_id>
+       <concept_desc>Applied computing~Sound and music computing</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Natural language generation}
+\ccsdesc[300]{Applied computing~Sound and music computing}
+
+\maketitle
+
+% ============================================================================
+% SECTIONS - External Files
+% ============================================================================
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/ablation}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+% ============================================================================
+% BIBLIOGRAPHY
+% ============================================================================
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

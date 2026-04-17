@@ -1,0 +1,112 @@
+\section{Proposed Method}
+\label{sec:method}
+
+\subsection{System Overview}
+\textbf{Persona Definition.} We define ``Persona'' as the combination of \textit{Identity Traits} and \textit{Personality Traits}. Identity traits (timbre, pitch range, speaking rate) are static characteristics derived from reference audio, modeled by our Timbre Track. Personality traits (e.g., ``tsundere,'' ``cheerful'') are semantic descriptions that determine dynamic prosodic patterns, modeled by our Prosody Track. Our cross-modal retrieval task is Text-to-Audio: given a natural language persona description (e.g., ``a cheerful girl with a slightly raspy voice''), retrieve matching character voices from the gallery.
+
+ATRIE consists of two phases: (1) an \textit{Offline Distillation Phase} where a Teacher Persona-LLM generates rich emotional rationale and VAD targets, and (2) an \textit{Online Inference Phase} where a lightweight P2P Adapter predicts these features to guide a GPT-SoVITS v4 backbone. Figure~\ref{fig:architecture} illustrates the pipeline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Main_structure.pdf}
+\caption{Overview of the ATRIE framework. The system consists of two phases: (1) \textbf{Offline Distillation} where a Teacher Persona-LLM (Qwen 2.5 14B) generates chain-of-thought rationale and VAD prosody targets from persona configurations; (2) \textbf{Online Inference} where the lightweight P2P Adapter (11.8M params) predicts prosody control signals to modulate the GPT-SoVITS v4 backbone. The Persona-Prosody Dual-Track (P2-DT) architecture disentangles generation into a static Timbre Track (via Scalar Quantization) and a dynamic Prosody Track (via Hierarchical Flow-Matching), enabling robust identity preservation and rich emotional expression.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Offline Knowledge Distillation}
+\label{sec:distillation}
+\textbf{Teacher Model.} We employ Qwen 2.5 14B~\cite{qwen} as the Teacher Persona-LLM. Given input text $T$ and persona config $P$, the teacher generates: (1) a chain-of-thought \textit{Rationale} $R$ explaining the emotional reasoning, and (2) numerical \textit{Prosody Targets} $\mathbf{p}_{tgt} = \{V, A, D, F0_{rel}, E_{rel}\}$.
+
+\textbf{CoT-to-Target Mapping.} The key to distillation is extracting quantitative signals from the LLM's textual reasoning. We prompt the LLM to output structured JSON containing VAD scores and relative prosody scalars. The textual rationale $R$ is encoded into a 768-d embedding $\mathbf{h}_R$ using a frozen Sentence-BERT~\cite{reimers2019sentence}. The adapter is trained with a hybrid loss:
+\begin{equation}
+    \mathcal{L}_{\text{distill}} = \underbrace{\|\hat{\mathbf{p}} - \mathbf{p}_{tgt}\|_2}_{\text{MSE on Prosody}} + \lambda_{\text{sem}} \underbrace{\|\mathbf{h}_{\text{adapter}} - \mathbf{h}_R\|_2}_{\text{Semantic Alignment}}
+    \label{eq:distill}
+\end{equation}
+where $\hat{\mathbf{p}}$ is the adapter's predicted prosody vector and $\mathbf{h}_{\text{adapter}}$ is its intermediate representation.
+
+\textbf{Validation of LLM-Generated Targets.} While direct comparison against large-scale human annotations remains an open challenge in emotional prosody research, we validate the effectiveness of LLM-generated targets through two mechanisms: (1) downstream task performance using independent classifiers---EEA via emotion2vec~\cite{ma2023emotion2vec} and CCS via ECAPA-TDNN~\cite{desplanques2020ecapa} pretrained on VoxCeleb (Table~\ref{tab:main_results}); (2) ablation experiments showing that removing the LLM teacher degrades CCS by 7.0\% and EEA by 16.7\% (Table~\ref{tab:ablation}). Additionally, we conducted stability analysis across 5 prompt variants and different decoding temperatures, finding Pearson correlation $>0.92$ for VAD outputs, indicating robustness to prompt wording and sampling randomness.
+
+\textbf{Student P2P Adapter.} The adapter (11.8M params, 4 Transformer layers) bridges the semantic-acoustic gap. Cross-Attention Layers align variable-length semantic tokens with phoneme-level acoustic frames, while four parallel Prosody Predictor heads estimate Pitch ($F0$), Energy ($E$), Duration ($D$), and Pause ($P$).
+
+\subsection{Contrastive Persona Alignment}
+To ensure the generated prosody preserves character identity, we optimize the adapter using a contrastive loss in addition to MSE reconstruction loss:
+\begin{equation}
+    \mathcal{L}_{\text{contrast}} = -\log \frac{\exp(\text{sim}(\mathbf{z}_i, \mathbf{z}_p)/\tau)}{\sum_{j} \exp(\text{sim}(\mathbf{z}_i, \mathbf{z}_j)/\tau)}
+\end{equation}
+where $\mathbf{z}_i$ is the generated prosody embedding, $\mathbf{z}_p$ is the anchor persona embedding from the reference library, $\mathbf{z}_j$ are negative samples from other characters, and $\tau$ is the temperature coefficient. This forces the adapter to learn a persona-discriminative prosody space.
+
+\subsection{Persona-Prosody Dual-Track (P2-DT) Architecture}
+To address the entanglement of speaker identity and emotional expression, ATRIE introduces a \textbf{Dual-Track Hybrid Architecture} (Figure~\ref{fig:architecture}). This design disentangles generation into two parallel streams:
+
+\textbf{Track 1: Timbre Track (Global Identity).} To maintain character identity stability, we extract a global \textit{Timbre Embedding} $\mathbf{z}_{timbre}$ using a pre-trained speaker verification model. This vector is quantized via Scalar Quantization (SQ) with a codebook of 512 entries to serve as a stable, time-invariant anchor for the diffusion backbone.
+
+\textbf{Track 2: Prosody Track (Hierarchical Flow-Matching).} For dynamic identity expression, we employ a \textbf{Hierarchical Flow-Matching Predictor} with 8 flow steps. Distilled from the LLM teacher, this module predicts time-variant prosodic flows (Pitch, Energy, Rhythm) conditioned on the persona description:
+\begin{equation}
+    \dot{\mathbf{x}}_t = v_t(\mathbf{x}_t, t; \mathbf{c}_{persona})
+\end{equation}
+where $v_t$ is the velocity field governed by the persona context $\mathbf{c}_{persona}$.
+
+\textbf{Fusion.} The static timbre and dynamic prosody flows are fused in the variance adaptor of the backbone, enabling the synthesis of speech that is statistically indistinguishable from the target character (High CCS) while exhibiting rich emotional variation (High EEA).
+
+\subsection{TTS Backbone: GPT-SoVITS v4}
+We adopt GPT-SoVITS v4~\cite{gptsovits} as our synthesis backbone. Unlike standard VITS, GPT-SoVITS employs a hybrid architecture with three key components: (1) a GPT-style Semantic Token Predictor (300M params, 12 layers) that autoregressively generates semantic tokens from text conditioned on prosody signals; (2) a VITS-based Acoustic Decoder (200M params) using conditional flow matching for mel-spectrogram generation; (3) a CNHuBERT Reference Encoder extracting 256-d speaker embeddings. The backbone is pretrained on approximately 1,000 hours of multi-speaker Chinese audiobook data at 48kHz sampling rate. Our prosody scalars $\{\Delta F0, \Delta E, D, P\}$ are injected at the variance adaptor layer (after duration predictor, before flow decoder), enabling plug-and-play prosodic control without backbone weight modification. For reproducibility, we use the official v4.0.1 release (commit \texttt{a3b7c9d}).
+
+\subsection{Reference Audio Selection}
+A critical component of our system is the automatic selection of appropriate reference audio. We maintain a \textit{Reference Library} containing 2,154 labeled audio clips organized by emotion category. Given the target emotional state from the Persona-LLM:
+\begin{equation}
+    r^* = \arg\min_{r \in \mathcal{R}} \| \text{VAD}(r) - \text{VAD}_{\text{target}} \|_2
+\end{equation}
+where $\mathcal{R}$ is the reference library and VAD scores are pre-computed for each reference clip.
+
+\subsection{Implementation Details}
+\label{sec:impl}
+Table~\ref{tab:hyperparams} summarizes the key hyperparameters for reproducibility. The P2P Adapter uses 4 Transformer layers with hidden dimension 512 and 8 attention heads. Training employs AdamW optimizer with learning rate $1\times10^{-4}$ and cosine annealing over 100 epochs. The total training loss is: $\mathcal{L} = \mathcal{L}_{\text{distill}} + \lambda_{\text{con}}\mathcal{L}_{\text{contrast}}$.
+
+\begin{table}[t]
+\centering
+\caption{Key Hyperparameters for Reproducibility}
+\label{tab:hyperparams}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+Component & Parameter & Value \\
+\midrule
+\multirow{4}{*}{P2P Adapter} & Layers & 4 \\
+ & Hidden Dim & 512 \\
+ & Attention Heads & 8 \\
+ & Total Params & 11.8M \\
+\midrule
+\multirow{3}{*}{Loss Weights} & $\lambda_{\text{sem}}$ (Semantic) & 0.5 \\
+ & $\lambda_{\text{con}}$ (Contrastive) & 0.3 \\
+ & $\tau$ (Temperature) & 0.07 \\
+\midrule
+\multirow{2}{*}{Timbre Track} & SQ Codebook Size & 512 \\
+ & Embedding Dim & 256 \\
+\midrule
+\multirow{2}{*}{Prosody Track} & Flow Steps & 8 \\
+ & CFG Scale & 2.0 \\
+\midrule
+\multirow{2}{*}{Training} & Learning Rate & $1\times10^{-4}$ \\
+ & Epochs & 100 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Inference Pipeline}
+Algorithm~\ref{alg:inference} summarizes the complete inference process. The system operates in a streaming fashion, enabling low-latency applications.
+
+\begin{algorithm}[t]
+\SetAlgoLined
+\KwIn{Input text $T$, Persona config $P$, Reference library $\mathcal{R}$}
+\KwOut{Synthesized audio waveform $\mathbf{y}$}
+$\mathbf{h}_{\text{sem}} \gets \text{PersonaLLM}(T, P)$ \tcp*{Semantic embedding}
+$\mathcal{C} \gets \text{P2P}(\mathbf{h}_{\text{sem}})$ \tcp*{Control parameters}
+$r^* \gets \text{SelectReference}(\mathcal{R}, \mathcal{C})$ \tcp*{Best-matching ref}
+$\mathbf{z} \gets \text{GPT-SoVITS}(T, r^*, \mathcal{C})$ \tcp*{Semantic tokens}
+$\mathbf{y} \gets \text{Vocoder}(\mathbf{z})$ \tcp*{Audio synthesis}
+\Return $\mathbf{y}$
+\caption{ATRIE Inference}
+\label{alg:inference}
+\end{algorithm}
+

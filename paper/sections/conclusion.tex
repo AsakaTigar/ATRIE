@@ -1,0 +1,11 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented ATRIE, a novel framework for high-fidelity, character-consistent voice synthesis that bridges the gap between semantic persona understanding and acoustic realization. By synergizing a 14B-parameter Persona-LLM with a lightweight Persona-to-Prosody (P2P) control mechanism, our system achieves state-of-the-art performance on persona-centric metrics: Character Consistency Score (+10.3\%), Emotional Expression Accuracy (+29.2\%), and F0-RMSE reduction (-27.3\%), while maintaining efficient inference (RTF=0.18).
+
+Our key contributions include demonstrating that LLM-guided chain-of-thought reasoning can effectively infer nuanced emotional states for prosodic control, introducing a zero-shot adapter paradigm that modulates existing TTS backbones without retraining, and establishing reproducible evaluation protocols for persona-aware TTS on the ATRI corpus.
+
+\textbf{Future Directions.} Several promising extensions emerge from this work. On-device deployment could explore LLM distillation and quantization to enable mobile applications with sub-100ms latency. Multi-character systems would extend the framework to handle dialogue scenarios while maintaining consistent persona identities across speaker turns. Real-time streaming pipelines could enable interactive applications such as live streaming and gaming. Finally, cross-lingual transfer research could investigate whether persona understanding generalizes across languages, enabling multilingual character voices from limited reference data.
+
+ATRIE opens new possibilities for consumer electronics applications requiring personalized, emotionally expressive voice synthesis while maintaining computational efficiency suitable for edge deployment.
+

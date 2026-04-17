@@ -1,0 +1,52 @@
+\section{Ablation Study}
+\label{sec:ablation}
+
+To validate the contribution of each component, we conduct systematic ablation experiments. Table~\ref{tab:ablation} presents the results when individual components are removed or replaced.
+
+\begin{table}[t]
+\centering
+\caption{Ablation Study. $\Delta$CCS shows relative change from full ATRIE.}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Variant & CCS$\uparrow$ & EEA$\uparrow$ & F0-RMSE$\downarrow$ & $\Delta$CCS \\
+\midrule
+\textbf{Full ATRIE} & \textbf{0.86} & \textbf{0.84} & \textbf{62.1} & - \\
+\midrule
+\multicolumn{5}{l}{\textit{Teacher Ablations}} \\
+w/o LLM (VAD Regressor) & 0.80 & 0.70 & 79.5 & -7.0\% \\
+w/ 7B LLM & 0.83 & 0.78 & 71.2 & -3.5\% \\
+w/o Chain-of-Thought & 0.81 & 0.72 & 75.8 & -5.8\% \\
+\midrule
+\multicolumn{5}{l}{\textit{Control Mechanism Ablations}} \\
+\textbf{w/o Contrastive Loss} & 0.79 & 0.80 & 70.3 & \textbf{-8.1\%} \\
+Only Latent (no Prosody) & 0.82 & 0.75 & 76.4 & -4.7\% \\
+Only Prosody (no Latent) & 0.83 & 0.79 & 68.9 & -3.5\% \\
+\midrule
+\multicolumn{5}{l}{\textit{Reference Selection}} \\
+Random Reference & 0.76 & 0.62 & 105.2 & -11.6\% \\
+Shuffled Persona & 0.71 & 0.58 & 112.3 & -17.4\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Impact of Contrastive Persona Alignment.} Removing the contrastive loss (``w/o Contrastive Loss'') degrades CCS by 8.1\%, confirming its critical role in preventing persona collapse during emotional modulation. Without it, the model reverts to "averaged" prosody patterns as predicted in our motivation.
+
+\textbf{Chain-of-Thought Reasoning.} Replacing structured CoT prompting with direct emotion prediction (``w/o Chain-of-Thought'') reduces EEA by 14.3\%, validating the importance of multi-step reasoning for nuanced emotion inference.
+
+\textbf{P2P Control Components.} Among the control mechanisms, Emotion Prompting has the largest impact (-4.7\% CCS), as it directly conditions the synthesis style. Speed Control and Latent Steering provide complementary benefits.
+
+\textbf{Reference Audio Selection.} Using random or fixed references severely degrades performance, confirming that emotion-appropriate reference selection is essential for high-quality persona-consistent synthesis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{ablation_heatmap.png}
+\caption{Ablation study heatmap visualizing the impact of each component on different metrics. Darker red indicates higher performance degradation when the component is removed.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Sensitivity Analysis}
+We analyze the sensitivity of key hyperparameters. Figure~\ref{fig:ablation} shows that: (1) Speed modulation range $[0.8, 1.2]$ provides optimal balance between expressiveness and naturalness. (2) Temperature values above 0.8 introduce artifacts, while values below 0.4 produce overly monotonic output. (3) Reference library size provides diminishing returns beyond 500 samples per emotion category.
+

@@ -1,0 +1,31 @@
+% ============================================================================
+% INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{T}{he} rapid expansion of virtual characters in consumer electronics---spanning video game companions, virtual streaming avatars (VTubers), and intelligent assistants---has generated unprecedented demand for personalized, expressive voice synthesis systems. In 2023 alone, the global VTuber market was valued at over \$2.5 billion, underscoring the critical need for high-fidelity character voice generation. Among these applications, anime character voice synthesis presents particularly stringent requirements: users expect not only high-fidelity speech quality but also consistent character personality and context-appropriate emotional expression.
+
+Current Text-to-Speech (TTS) technologies fall short of these dual objectives, producing either emotionally flat but natural-sounding speech or expressive but character-inconsistent synthesis. This gap is particularly evident in long-form content generation, where maintaining persona coherence across hundreds of utterances becomes challenging. Existing systems often produce ``averaged'' prosody that fails to capture the distinctive vocal patterns of specific characters.
+
+\subsection{Motivation and Challenges}
+\label{subsec:motivation}
+
+Conventional TTS architectures \cite{shen2018natural} prioritize acoustic quality and naturalness, lacking mechanisms for explicit character trait modeling. While recent emotional TTS systems \cite{lei2022msemotts} introduce emotion control, they typically treat emotions as isolated labels rather than manifestations of underlying personality. This disconnect results in a quantitative performance gap: our preliminary analysis (\Cref{sec:exp}) shows that baseline systems suffer a 15-20\% drop in character consistency scores when generating high-arousal emotions.
+
+The challenges in persona-aware TTS synthesis are threefold. First, the \textbf{Semantic-Acoustic Gap}: character personality exists in the semantic domain (text descriptions, dialogue context), while prosody operates in the acoustic domain, requiring sophisticated cross-modal alignment. Second, \textbf{Emotion-Persona Entanglement}: a character's emotional expression is shaped by their personality, so the same text spoken with ``anger'' should sound different for a reserved character versus an impulsive one. Third, \textbf{Computational Efficiency}: real-time applications in consumer devices demand efficient inference, precluding the direct use of billion-parameter models for acoustic generation.
+
+\subsection{Proposed Solution}
+\label{subsec:solution}
+
+The emergence of Large Language Models (LLMs) offers a compelling solution. These models exhibit sophisticated understanding of character personas and emotional nuances in text \cite{huang2024emovoice}. However, directly applying LLMs to TTS synthesis presents challenges: LLMs operate in discrete semantic space while prosody requires continuous acoustic control, and their heavy computational burden precludes real-time deployment in consumer devices.
+
+To address these challenges, we propose \textbf{ATRIE}, a unified framework that bridges the gap between semantic character understanding and acoustic realization. Our key insight is to \textit{distill} the rich persona understanding capabilities of LLMs into a lightweight adapter module that can modulate existing TTS systems in real-time without requiring the massive LLM during inference.
+
+\subsection{Contributions}
+\label{subsec:contributions}
+
+Our contributions are as follows. First, we propose the \textbf{first LLM-reasoning distillation framework for persona-aware TTS}, which transfers the nuanced emotional reasoning capabilities of a 14B-parameter LLM into a lightweight 11.8M-parameter adapter. Unlike existing style-factorization approaches~\cite{li2024styletts2} that learn generic prosody factors from acoustic features, our method leverages LLM's semantic understanding to generate \textit{interpretable}, context-aware prosody targets, directly addressing the emotion-persona entanglement problem. Second, we introduce a \textbf{Persona-Prosody Dual-Track (P2-DT) architecture} that explicitly disentangles static identity (via Scalar Quantization) from dynamic prosody (via Hierarchical Flow-Matching), differing from prior factorized-codec approaches by maintaining a \textit{persistent} character identity anchor while allowing rich emotional variation. Third, we establish \textbf{AnimeTTS-Bench}, a comprehensive evaluation benchmark with 50 characters and strict zero-shot protocols, demonstrating ATRIE's effectiveness in both speech synthesis (CCS: 0.86, EEA: 0.84, RTF: 0.18) and cross-modal persona retrieval (mAP: 0.75), setting new state-of-the-art on persona-centric metrics.
+
+The remainder of this paper is organized as follows. \Cref{sec:related} reviews related work across TTS paradigms. \Cref{sec:method} details our proposed methodology. \Cref{sec:exp} presents experimental results and ablation studies. \Cref{sec:discussion} discusses insights and limitations. \Cref{sec:conclusion} concludes with future directions.
+

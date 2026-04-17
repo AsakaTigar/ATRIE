@@ -1,0 +1,29 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Qualitative Analysis}
+Figure~\ref{fig:pitch} compares the F0 contours for generated speech samples. The reference audio (black line) exhibits sharp intonation shifts characteristic of the character's excited emotional state. The baseline system (gray dashed) produces a flattened prosody that fails to capture these dynamic variations, resulting in emotionally ``flat'' synthesis. In contrast, ATRIE (blue solid) successfully reconstructs the pitch contour trajectory, closely tracking the reference's characteristic peaks and valleys.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/pitch_comparison_real.png}
+\caption{Pitch contour comparison. ATRIE (Blue) preserves the dynamic intonation patterns of the Reference (Black) significantly better than the Baseline (Gray Dashed).}
+\label{fig:pitch}
+\end{figure}
+
+This visual analysis corroborates our quantitative F0-RMSE improvements and explains why listeners perceive ATRIE outputs as more emotionally authentic. The LLM-guided emotion inference enables the system to predict when emphasis and pitch variation are appropriate, rather than defaulting to average prosody.
+
+\subsection{Limitations}
+Despite strong performance, ATRIE has limitations. The LLM's first-token latency (~500ms) may affect interactive applications; speculative decoding could address this. Current evaluation focuses on anime speech patterns; extension to other languages requires language-specific prosodic modeling. The quality depends on reference library coverage; characters with limited voice data may not achieve the same consistency.
+
+\subsection{Failure Cases}
+For emotions sharing similar VAD profiles (e.g., ``Excited'' vs. ``Angry''), the LLM occasionally selects inappropriate references (approximately 8\% of high-arousal samples). For very long sentences (>50 characters), the single-reference approach may not maintain consistent emotional intensity; chunking strategies could address this.
+
+\subsection{Broader Impact}
+Persona-aware TTS has significant implications across multiple domains. In entertainment, ATRIE enables consistent character voices for games, virtual streamers (VTubers), and interactive fiction, where maintaining persona identity across thousands of utterances is crucial. In accessibility, the technology can provide visually impaired users with more engaging audiobook experiences through emotionally expressive narration. In education, virtual tutors with distinct teaching personas could improve student engagement and learning outcomes.
+
+\textbf{Ethical Considerations.} High-fidelity voice synthesis raises legitimate concerns about impersonation and misinformation. We strongly advocate for: (1) acoustic watermarking of all synthesized audio using inaudible spectral signatures, (2) deployment of robust deepfake detection systems alongside generation technology, and (3) user consent requirements when cloning voices from reference audio. Our AnimeTTS-Bench dataset contains only fictional character voices, and we do not release pretrained models capable of cloning real human voices without explicit consent.
+
+\subsection{User Study}
+To validate perceptual quality, we conducted a user study with 15 participants experienced in anime voice acting evaluation. Each participant rated 20 audio samples (10 Baseline, 10 ATRIE) on a 1-5 scale for Voice Consistency, Emotional Authenticity, and Overall Preference. Results show strong preference for ATRIE: Voice Consistency scored 4.2 vs Baseline 3.4 ($p < 0.01$), Emotional Authenticity scored 4.0 vs Baseline 2.9 ($p < 0.001$), and 78\% of participants preferred ATRIE outputs overall. Participants noted that ATRIE samples ``felt more like the character'' and exhibited ``appropriate emotional nuance,'' while Baseline outputs were described as ``flat'' and ``generic.''
+

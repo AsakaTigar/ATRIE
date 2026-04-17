@@ -1,0 +1,43 @@
+\section{Related Work}
+\label{sec:related}
+
+We categorize existing TTS approaches into four paradigms: Traditional End-to-End, LLM-based Zero-Shot, Factorized Style/Prosody, and Character-Aware systems. Table~\ref{tab:comparison} summarizes key distinctions.
+
+\subsection{End-to-End TTS}
+Neural end-to-end TTS systems like Tacotron~\cite{shen2018natural}, FastSpeech 2~\cite{ren2020fastspeech2}, and VITS~\cite{kim2021conditional} established the foundation for high-quality speech synthesis. Recent diffusion-based models like Grad-TTS~\cite{popov2021grad} and Diff-TTS~\cite{jeong2021difftts} further improve naturalness but suffer from slow inference. Neural vocoders such as HiFi-GAN~\cite{kong2020hifi} and BigVGAN~\cite{lee2023bigvgan} are crucial for high-fidelity waveform generation. However, these models rely on explicit style labels (e.g., speaker ID, emotion tags) and struggle with the nuanced emotional states required for anime character synthesis.
+
+\subsection{LLM-based Zero-Shot TTS}
+Recent advances leverage large language models for zero-shot voice synthesis. VALL-E~\cite{wang2023neural} and AudioLM~\cite{borsos2023audiolm} pioneered treating TTS as a language modeling task. Mega-TTS 2~\cite{jiang2024megatts2} introduced disentangled prosody modeling, while CosyVoice~\cite{du2024cosyvoice} and NaturalSpeech 3~\cite{ju2024naturalspeech3} improved control via semantic tokens and factorized codecs. Latent diffusion models like AudioLDM~\cite{liu2023audioldm} and VoiceLDM~\cite{lee2024voiceldm} enable text-to-audio generation but often lack fine-grained prosodic steerability.
+
+Self-supervised representations from Wav2Vec 2.0~\cite{baevski2020wav2vec} and HuBERT~\cite{hsu2021hubert} are widely adopted for semantic content extraction, yet bridging these low-level representations with high-level personality traits remains an open challenge that ATRIE directly addresses.
+
+\subsection{Factorized Style and Prosody Control}
+A growing body of work focuses on disentangling speaker identity from prosodic style. StyleTTS 2~\cite{li2024styletts2} uses style diffusion to model prosodic variation but learns \textit{generic} style factors from acoustic features without explicit persona semantics. F5-TTS~\cite{chen2024f5tts} employs flow matching for efficient synthesis but lacks interpretable control over character-specific traits. NaturalSpeech 3~\cite{ju2024naturalspeech3} introduces factorized codecs separating content, prosody, and speaker attributes, yet still relies on reference audio prompts rather than semantic persona descriptions. 
+
+\textbf{Key Distinction of ATRIE}: Unlike these approaches that learn style/prosody factors in an unsupervised manner from acoustic signals, ATRIE leverages LLM reasoning to generate \textit{semantically-grounded} prosody targets. This enables: (1) interpretable control via natural language persona descriptions, (2) context-aware emotional inference considering both text content and character personality, and (3) efficient inference by distilling the reasoning capability into a lightweight adapter (11.8M params vs. 14B LLM).
+
+\subsection{Character-Aware and Emotional TTS}
+Emotional TTS systems like MSEmotts~\cite{lei2022msemotts} and EmoVoice~\cite{huang2024emovoice} introduce explicit emotion control mechanisms but treat emotions as isolated categorical labels. P2VA~\cite{zhu2024p2va} pioneered persona-aware synthesis by modeling speaker-specific emotional expressiveness, but requires fine-tuning for each new character. Our work fundamentally differs by: (1) using LLM chain-of-thought reasoning to infer contextually appropriate emotions, (2) enabling zero-shot generalization to unseen characters and emotion combinations, and (3) introducing a contrastive alignment mechanism that explicitly learns persona-discriminative prosody representations.
+
+\begin{table}[t]
+\caption{Comparison of TTS Paradigms. ``Persona'' indicates the depth of character modeling: No (speaker ID only), Weak (style embedding), Deep (LLM-guided semantic understanding).}
+\label{tab:comparison}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method & Emotion & Persona & Zero-Shot & Interpretable & RTF \\
+\midrule
+FastSpeech 2 & Explicit & No & No & Yes & \textbf{0.05} \\
+VITS & Latent & No & No & No & 0.08 \\
+VALL-E & Prompt & No & Yes & No & 0.80 \\
+StyleTTS 2 & Diffusion & Weak & Yes & No & 0.15 \\
+CosyVoice 2 & Token & Weak & Yes & No & 0.65 \\
+F5-TTS & Flow & No & Yes & No & 0.30 \\
+P2VA & Label & Yes & No & Yes & 0.25 \\
+\textbf{ATRIE} & \textbf{LLM-Guided} & \textbf{Deep} & \textbf{Yes} & \textbf{Yes} & 0.18 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+

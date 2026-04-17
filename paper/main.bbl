@@ -1,0 +1,406 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{33}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Baevski et~al\mbox{.}(2020)]%
+        {baevski2020wav2vec}
+\bibfield{author}{\bibinfo{person}{Alexei Baevski}, \bibinfo{person}{Yuhao
+  Zhou}, \bibinfo{person}{Abdelrahman Mohamed}, {and} \bibinfo{person}{Michael
+  Auli}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{wav2vec 2.0: A framework for self-supervised
+  learning of speech representations}. In \bibinfo{booktitle}{\emph{NeurIPS}}.
+\newblock
+
+
+\bibitem[Borsos et~al\mbox{.}(2023)]%
+        {borsos2023audiolm}
+\bibfield{author}{\bibinfo{person}{Zal{\'a}n Borsos},
+  \bibinfo{person}{Rapha{\"e}l Marinier}, \bibinfo{person}{Tara Buchanan},
+  \bibinfo{person}{Eugene Kharitonov}, \bibinfo{person}{Neil Zeghidour},
+  {et~al\mbox{.}}} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{AudioLM: a language modeling approach to audio
+  generation}.
+\newblock \bibinfo{journal}{\emph{IEEE/ACM TASLP}} (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[Chen et~al\mbox{.}(2022)]%
+        {chen2022wavlm}
+\bibfield{author}{\bibinfo{person}{Sanyuan Chen}, \bibinfo{person}{Chengyi
+  Wang}, \bibinfo{person}{Zhengyang Chen}, \bibinfo{person}{Yu Wu},
+  \bibinfo{person}{Shujie Liu}, \bibinfo{person}{Zhuo Chen},
+  \bibinfo{person}{Jinyu Li}, \bibinfo{person}{Naoyuki Kanda},
+  \bibinfo{person}{Takuya Yoshioka}, \bibinfo{person}{Xiong Xiao},
+  {et~al\mbox{.}}} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{WavLM: Large-Scale Self-Supervised Pre-Training for
+  Full Stack Speech Processing}.
+\newblock \bibinfo{journal}{\emph{IEEE JSTSP}} (\bibinfo{year}{2022}).
+\newblock
+
+
+\bibitem[Chen et~al\mbox{.}(2024)]%
+        {chen2024f5tts}
+\bibfield{author}{\bibinfo{person}{Y. Chen} {et~al\mbox{.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{F5-TTS: A Fairytaler that Fakes Fluent and Faithful
+  Speech with Flow Matching}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2410.06885}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Chung et~al\mbox{.}(2018)]%
+        {chung2018voxceleb2}
+\bibfield{author}{\bibinfo{person}{Joon~Son Chung}, \bibinfo{person}{Arsha
+  Nagrani}, {and} \bibinfo{person}{Andrew Zisserman}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{VoxCeleb2: Deep Speaker Recognition}. In
+  \bibinfo{booktitle}{\emph{Interspeech}}.
+\newblock
+
+
+\bibitem[Cloud(2023)]%
+        {qwen}
+\bibfield{author}{\bibinfo{person}{Alibaba Cloud}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Qwen-7B: A Towering Language Model}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/QwenLM/Qwen}}.
+\newblock
+
+
+\bibitem[Desplanques et~al\mbox{.}(2020)]%
+        {desplanques2020ecapa}
+\bibfield{author}{\bibinfo{person}{Brecht Desplanques}, \bibinfo{person}{Jenthe
+  Thienpondt}, {and} \bibinfo{person}{Kris Demuynck}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{ECAPA-TDNN: Emphasized Channel Attention,
+  Propagation and Aggregation in TDNN Based Speaker Verification}. In
+  \bibinfo{booktitle}{\emph{Interspeech}}. \bibinfo{pages}{3830--3834}.
+\newblock
+
+
+\bibitem[Du et~al\mbox{.}(2024)]%
+        {du2024cosyvoice}
+\bibfield{author}{\bibinfo{person}{Zhihao Du}, \bibinfo{person}{Qian Chen},
+  \bibinfo{person}{Shiliang Zhang}, \bibinfo{person}{Hu Kai}, {and}
+  \bibinfo{person}{Zhou Zheng}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{CosyVoice: A Scalable Multilingual Zero-shot
+  Text-to-speech Synthesizer based on Supervised Semantic Tokens}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2407.05407}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Elizalde et~al\mbox{.}(2023)]%
+        {eliz2023clap}
+\bibfield{author}{\bibinfo{person}{Benjamin Elizalde}, \bibinfo{person}{Soham
+  Deshmukh}, \bibinfo{person}{Mahmoud Al~Ismail}, {and}
+  \bibinfo{person}{Huaming Wang}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{CLAP: Learning Audio Concepts from Natural Language
+  Supervision}. In \bibinfo{booktitle}{\emph{ICASSP}}.
+\newblock
+
+
+\bibitem[Girdhar et~al\mbox{.}(2023)]%
+        {girdhar2023imagebind}
+\bibfield{author}{\bibinfo{person}{Rohit Girdhar}, \bibinfo{person}{Alaaeldin
+  El-Nouby}, \bibinfo{person}{Zhuang Liu}, \bibinfo{person}{Mannat Singh},
+  \bibinfo{person}{Kalyan~Vasudev Alwala}, \bibinfo{person}{Armand Joulin},
+  {and} \bibinfo{person}{Ishan Misra}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{ImageBind: One Embedding Space To Bind Them All}.
+  In \bibinfo{booktitle}{\emph{CVPR}}.
+\newblock
+
+
+\bibitem[Gong et~al\mbox{.}(2023)]%
+        {gong2023whisper}
+\bibfield{author}{\bibinfo{person}{Yuan Gong}, \bibinfo{person}{Sameer
+  Khurana}, \bibinfo{person}{Leonid Karlinsky}, {and} \bibinfo{person}{James
+  Glass}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Whisper-AT: Noise-Robust Automatic Speech
+  Recognizers are also Strong General Audio Event Taggers}. In
+  \bibinfo{booktitle}{\emph{Interspeech}}.
+\newblock
+
+
+\bibitem[Hsu et~al\mbox{.}(2021)]%
+        {hsu2021hubert}
+\bibfield{author}{\bibinfo{person}{Wei-Ning Hsu}, \bibinfo{person}{Benjamin
+  Bolte}, \bibinfo{person}{Yao-Hung~Hubert Tsai}, \bibinfo{person}{Kushal
+  Lakhotia}, \bibinfo{person}{Ruslan Salakhutdinov}, {and}
+  \bibinfo{person}{Abdelrahman Mohamed}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{HuBERT: Self-Supervised Speech Representation
+  Learning by Masked Prediction of Hidden Units}.
+\newblock \bibinfo{journal}{\emph{IEEE/ACM TASLP}} (\bibinfo{year}{2021}).
+\newblock
+
+
+\bibitem[Huang et~al\mbox{.}(2022)]%
+        {huang2022mulan}
+\bibfield{author}{\bibinfo{person}{Qingqing Huang}, \bibinfo{person}{Aren
+  Jansen}, \bibinfo{person}{Lydia Lee}, \bibinfo{person}{Miller Puckette},
+  \bibinfo{person}{Hongda Zhang}, {et~al\mbox{.}}}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{MuLan: A Joint Embedding of Music Audio and Natural
+  Language}. In \bibinfo{booktitle}{\emph{ISMIR}}.
+\newblock
+
+
+\bibitem[Huang et~al\mbox{.}(2024)]%
+        {huang2024emovoice}
+\bibfield{author}{\bibinfo{person}{X. Huang} {et~al\mbox{.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{EmoVoice: Leveraging Large Language Models for
+  Emotion-Aware Speech Synthesis}.
+\newblock \bibinfo{journal}{\emph{Interspeech}} (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Jeong et~al\mbox{.}(2021)]%
+        {jeong2021difftts}
+\bibfield{author}{\bibinfo{person}{Myeonghun Jeong}, \bibinfo{person}{Hyeongju
+  Kim}, \bibinfo{person}{Sung~Jun Cheon}, \bibinfo{person}{Byoung~Jin Choi},
+  {and} \bibinfo{person}{Nam~Soo Kim}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Diff-TTS: A denoising diffusion probabilistic model
+  for text-to-speech}.
+\newblock \bibinfo{journal}{\emph{Interspeech}} (\bibinfo{year}{2021}).
+\newblock
+
+
+\bibitem[Jiang et~al\mbox{.}(2024)]%
+        {jiang2024megatts2}
+\bibfield{author}{\bibinfo{person}{Ziyue Jiang}, \bibinfo{person}{Yi Ren},
+  \bibinfo{person}{Xu Tan}, \bibinfo{person}{Chen Chen},
+  \bibinfo{person}{Jinglin Liu}, \bibinfo{person}{Huaming Zhang},
+  \bibinfo{person}{Sheng Zhao}, {and} \bibinfo{person}{Zhou Zhao}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Mega-TTS 2: Zero-Shot Text-to-Speech with Arbitrary
+  Length Speech Prompts}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2307.07218}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Ju et~al\mbox{.}(2024)]%
+        {ju2024naturalspeech3}
+\bibfield{author}{\bibinfo{person}{Z. Ju} {et~al\mbox{.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{NaturalSpeech 3: Zero-Shot Speech Synthesis with
+  Factorized Codec and Diffusion Models}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2403.03100}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Kim et~al\mbox{.}(2021)]%
+        {kim2021conditional}
+\bibfield{author}{\bibinfo{person}{Jaehyeon Kim}, \bibinfo{person}{Jungil
+  Kong}, {and} \bibinfo{person}{Juhee Son}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Conditional Variational Autoencoder with
+  Adversarial Learning for End-to-End Text-to-Speech}. In
+  \bibinfo{booktitle}{\emph{ICML}}.
+\newblock
+
+
+\bibitem[Kong et~al\mbox{.}(2020)]%
+        {kong2020hifi}
+\bibfield{author}{\bibinfo{person}{Jungil Kong}, \bibinfo{person}{Jaehyeon
+  Kim}, {and} \bibinfo{person}{Jaekwang Bae}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{HiFi-GAN: Generative Adversarial Networks for
+  Efficient and High Fidelity Speech Synthesis}. In
+  \bibinfo{booktitle}{\emph{NeurIPS}}.
+\newblock
+
+
+\bibitem[Lee et~al\mbox{.}(2023)]%
+        {lee2023bigvgan}
+\bibfield{author}{\bibinfo{person}{S. Lee} {et~al\mbox{.}}}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{BigVGAN: A Universal Neural Vocoder with
+  Large-Scale Training}. In \bibinfo{booktitle}{\emph{ICLR}}.
+\newblock
+
+
+\bibitem[Lee et~al\mbox{.}(2024)]%
+        {lee2024voiceldm}
+\bibfield{author}{\bibinfo{person}{Y. Lee} {et~al\mbox{.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{VoiceLDM: Text-to-Speech with Environmental
+  Context}. In \bibinfo{booktitle}{\emph{ICASSP}}.
+\newblock
+
+
+\bibitem[Lei et~al\mbox{.}(2022)]%
+        {lei2022msemotts}
+\bibfield{author}{\bibinfo{person}{Yi Lei}, \bibinfo{person}{Shan Yang}, {and}
+  \bibinfo{person}{Lei Xie}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Msemotts: Multi-scale emotion transfer for
+  text-to-speech}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2205.00000}}
+  (\bibinfo{year}{2022}).
+\newblock
+
+
+\bibitem[Li et~al\mbox{.}(2023)]%
+        {li2024styletts2}
+\bibfield{author}{\bibinfo{person}{Yinghao~Aaron Li}, \bibinfo{person}{Cong
+  Cong}, \bibinfo{person}{Chang Yang}, {and} \bibinfo{person}{Sheng Liu}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{StyleTTS 2: Towards Human-Level Text-to-Speech
+  through Style Diffusion and Adversarial Training with Large Speech Language
+  Models}. In \bibinfo{booktitle}{\emph{NeurIPS}}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2023)]%
+        {liu2023audioldm}
+\bibfield{author}{\bibinfo{person}{Haohe Liu}, \bibinfo{person}{Zehua Chen},
+  \bibinfo{person}{Yi Yuan}, \bibinfo{person}{Xinhao Mei},
+  \bibinfo{person}{Xubo Liu}, \bibinfo{person}{Danilo Mandic},
+  \bibinfo{person}{Wenwu Wang}, {and} \bibinfo{person}{Mark~D Plumbley}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{AudioLDM: Text-to-audio generation with latent
+  diffusion models}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2301.12503}}
+  (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[Ma et~al\mbox{.}(2024)]%
+        {ma2023emotion2vec}
+\bibfield{author}{\bibinfo{person}{Ziyang Ma}, \bibinfo{person}{Zhisheng
+  Zheng}, \bibinfo{person}{Jiaxin Ye}, \bibinfo{person}{Jinchao Li},
+  \bibinfo{person}{Zhifu Gao}, \bibinfo{person}{Shiliang Zhang}, {and}
+  \bibinfo{person}{Xie Chen}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{emotion2vec: Self-Supervised Pre-Training for
+  Speech Emotion Recognition}. In \bibinfo{booktitle}{\emph{ICASSP 2024-2024
+  IEEE International Conference on Acoustics, Speech and Signal Processing
+  (ICASSP)}}. IEEE, \bibinfo{pages}{11861--11865}.
+\newblock
+
+
+\bibitem[Popov et~al\mbox{.}(2021)]%
+        {popov2021grad}
+\bibfield{author}{\bibinfo{person}{Vadim Popov}, \bibinfo{person}{Ivan Vovk},
+  \bibinfo{person}{Vladimir Gogoryan}, \bibinfo{person}{Tasnima Sadekova},
+  {and} \bibinfo{person}{Mikhail Kudinov}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Grad-TTS: A Diffusion Probabilistic Model for
+  Text-to-Speech}. In \bibinfo{booktitle}{\emph{ICML}}.
+\newblock
+
+
+\bibitem[Reimers and Gurevych(2019)]%
+        {reimers2019sentence}
+\bibfield{author}{\bibinfo{person}{Nils Reimers} {and} \bibinfo{person}{Iryna
+  Gurevych}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Sentence-BERT: Sentence Embeddings using Siamese
+  BERT-Networks}. In \bibinfo{booktitle}{\emph{EMNLP-IJCNLP}}.
+  \bibinfo{pages}{3982--3992}.
+\newblock
+
+
+\bibitem[Ren et~al\mbox{.}(2020)]%
+        {ren2020fastspeech2}
+\bibfield{author}{\bibinfo{person}{Yi Ren}, \bibinfo{person}{Chenxu Hu},
+  \bibinfo{person}{Xu Tan}, \bibinfo{person}{Tao Qin}, \bibinfo{person}{Sheng
+  Zhao}, \bibinfo{person}{Zhou Zhao}, {and} \bibinfo{person}{Tie-Yan Liu}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{FastSpeech 2: Fast and High-Quality End-to-End Text
+  to Speech}. In \bibinfo{booktitle}{\emph{ICLR}}.
+\newblock
+
+
+\bibitem[RVC-Boss(2024)]%
+        {gptsovits}
+\bibfield{author}{\bibinfo{person}{RVC-Boss}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{GPT-SoVITS: A Powerful Few-shot Voice Conversion and
+  Text-to-Speech WebUI}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/RVC-Boss/GPT-SoVITS}}.
+\newblock
+
+
+\bibitem[Shen et~al\mbox{.}(2018)]%
+        {shen2018natural}
+\bibfield{author}{\bibinfo{person}{Jonathan Shen}, \bibinfo{person}{Ruoming
+  Pang}, \bibinfo{person}{Ron~J Weiss}, \bibinfo{person}{Mike Schuster},
+  \bibinfo{person}{Navdeep Jaitly}, \bibinfo{person}{Zongheng Yang},
+  \bibinfo{person}{Zhifeng Chen}, \bibinfo{person}{Yu Zhang},
+  \bibinfo{person}{Yuxuan Wang}, \bibinfo{person}{Rj Skerrv-Ryan},
+  {et~al\mbox{.}}} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Natural tts synthesis by conditioning wavenet on
+  mel spectrogram predictions}. In \bibinfo{booktitle}{\emph{ICASSP 2018-2018
+  IEEE International Conference on Acoustics, Speech and Signal Processing
+  (ICASSP)}}. IEEE, \bibinfo{pages}{4779--4783}.
+\newblock
+
+
+\bibitem[Wang et~al\mbox{.}(2023)]%
+        {wang2023neural}
+\bibfield{author}{\bibinfo{person}{Chengyi Wang}, \bibinfo{person}{Sanyuan
+  Chen}, \bibinfo{person}{Yu Wu}, \bibinfo{person}{Ziqiang Zhang},
+  \bibinfo{person}{Long Zhou}, \bibinfo{person}{Shujie Liu},
+  \bibinfo{person}{Zhuo Chen}, \bibinfo{person}{Yanqing Liu},
+  \bibinfo{person}{Huaming Wang}, \bibinfo{person}{Jinyu Li}, {et~al\mbox{.}}}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Neural Codec Language Models are Zero-Shot Text to
+  Speech Synthesizers}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2301.02111}}
+  (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[Wu et~al\mbox{.}(2023)]%
+        {wu2023largescale}
+\bibfield{author}{\bibinfo{person}{Yusong Wu} {et~al\mbox{.}}}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Large-scale Contrastive Language-Audio Pretraining
+  with Feature Fusion and Keyword-to-Caption Augmentation}.
+\newblock \bibinfo{journal}{\emph{IEEE ICASSP}} (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[Zhu et~al\mbox{.}(2024)]%
+        {zhu2024p2va}
+\bibfield{author}{\bibinfo{person}{Y. Zhu} {et~al\mbox{.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{P2VA: Persona-to-Voice-Attribute for Cross-Speaker
+  Speech Synthesis}. In \bibinfo{booktitle}{\emph{ICASSP}}.
+\newblock
+
+
+\end{thebibliography}

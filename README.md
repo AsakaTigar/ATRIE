@@ -1,72 +1,71 @@
-# ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis (ICMR 2026)
+# ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis
 
-<p align= center>
-  <img src=\https://github.com/CXH-Research/assets/logo.png\ width=\200\ style=\border-radius: 50%\>
-</p>
+This repository accompanies **ATRIE**, a character voice-synthesis study on robust persona preservation and emotional expression. It provides the paper source, compiled manuscript, figures, and representative audio assets.
 
-[**Paper**](https://arxiv.org/...) | [**Project Page**](https://...) | [**HuggingFace**](https://...) | [**Video Demo**](https://...)
+> **Repository scope.** This release is a paper-artifact repository. It does not currently distribute training code, an inference pipeline, pretrained checkpoints, or a model-download script. The source files included here are sufficient to inspect and rebuild the manuscript once a compatible LaTeX environment is installed.
 
-This is the official repository for **ATRIE**, a high-fidelity character voice synthesis framework presented at **ICMR 2026**. ATRIE bridges the gap between semantic persona understanding and acoustic realization via a **Persona-Prosody Dual-Track (P2-DT)** architecture.
+## Quick access
 
----
+| Resource | Location |
+|---|---|
+| Compiled manuscript | [`paper/main.pdf`](paper/main.pdf) |
+| LaTeX entry point | [`paper/main.tex`](paper/main.tex) |
+| Paper sections | [`paper/sections/`](paper/sections/) |
+| Bibliography | [`paper/refs.bib`](paper/refs.bib) |
+| Build notes | [`paper/README.md`](paper/README.md) |
+| Figures and diagram assets | [`paper/`](paper/) |
+| Audio examples | [`assets/`](assets/) |
 
-## 🌟 Key Contributions
-- **Disentangled Track Architecture**: Separates static timbre (Scalar Quantization) from dynamic prosody (Hierarchical Flow-Matching).
-- **Knowledge Distillation from 14B LLM**: Inherits high-level persona understanding from large-scale language models into a efficient real-time controller.
-- **Extreme Character Consistency**: Achieves state-of-the-art Speaker Verification EER (0.04) while maintaining rich emotional expressiveness.
+## Paper summary
 
----
+ATRIE uses a **Persona-Prosody Dual-Track (P2-DT)** design that separates relatively stable timbre attributes from dynamic prosodic expression. The manuscript describes the system, its evaluation protocol, and its reported results for character-oriented speech synthesis and cross-modal retrieval. Please consult the paper source and bibliography for the exact experimental settings, baselines, and limitations.
 
-## 🛠️ Getting Started
+## Repository layout
 
-### 1. Environment Setup
-`ash
-conda create -n atrie python=3.10
-conda activate atrie
-pip install -r requirements.txt
-`
+```text
+assets/                 Representative audio samples
+paper/
+  main.tex              ACM ICMR manuscript entry point
+  sections/             Manuscript sections
+  refs.bib              Bibliography source
+  main.pdf              Versioned compiled manuscript
+  README.md             Build and maintenance notes
+requirements.txt        Historical Python dependency list for the broader project
+src/                    Minimal Python package placeholder
+```
 
-### 2. Download Pretrained Weights
-We provide distilled weights for the Persona-LLM and the P2-DT generator on Hugging Face.
-`ash
-python scripts/download_weights.py --output weights/
-`
+## Build the manuscript
 
-### 3. Inference Example
-`python
-from src.pipeline import PersonaTTSPipeline
+The paper source targets the ACM `acmart` class. Install a TeX distribution that includes `acmart`, `latexmk`, and BibTeX, then run:
 
-# Load the pipeline
-pipeline = PersonaTTSPipeline(checkpoint=\weights/atrie_v1.pth\)
+```bash
+cd paper
+latexmk -pdf main.tex
+```
 
-# Generate voice based on persona and emotion
-audio = pipeline.generate(
-    text=\高性能ですから、任せてください！\,
-    persona=\Atri - A high-performance android girl with pride and clinical efficiency.\,
-    emotion=\proud/energetic\
-)
-audio.save(\output.wav\)
-`
+The repository keeps `paper/main.pdf` as the versioned manuscript artifact. Generated auxiliary files are ignored; see [`paper/README.md`](paper/README.md) for clean-build and troubleshooting notes.
 
----
+## Audio samples
 
-## 🎧 Audio Samples (Assets)
-You can find representative samples in the ssets/ directory:
-- [Atri - New Year Greeting](assets/gpt_sovits_00_20260125_144735.wav)
-- [Atri - Determined Tone](assets/gpt_sovits_03_20260125_154707.wav)
+| Sample | File |
+|---|---|
+| New Year greeting | [`assets/gpt_sovits_00_20260125_144735.wav`](assets/gpt_sovits_00_20260125_144735.wav) |
+| Determined tone | [`assets/gpt_sovits_03_20260125_154707.wav`](assets/gpt_sovits_03_20260125_154707.wav) |
+| Additional samples | [`assets/`](assets/) |
 
----
+## Citation
 
-## 📜 License
-This project is licensed under the [Apache License 2.0](LICENSE).
+If you use this repository or its manuscript, cite the associated work as follows:
 
-## 📝 Citation
-If you find our work useful, please cite our paper:
-`ibtex
+```bibtex
 @inproceedings{li2026atrie,
   title={ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis},
   author={Li, Aoduo and Lv, Haoran and Li, Shengmin and Qin, Sihao and Xu, Hongjian},
   booktitle={Proceedings of the 2026 International Conference on Multimedia Retrieval (ICMR)},
   year={2026}
 }
-`
+```
+
+## License
+
+This project is licensed under the [Apache License 2.0](LICENSE).
